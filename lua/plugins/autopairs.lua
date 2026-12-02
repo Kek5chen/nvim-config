@@ -11,11 +11,4 @@ function M.setup()
   end, { expr = true, replace_keycodes = false, desc = "Confirm completion or insert newline" })
 end
 
-function M.confirm_native()
-  if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected >= 0 then
-    return vim.keycode("<C-y>")
-  end
-  return pairs.autopairs_cr()
-end
-
 return M

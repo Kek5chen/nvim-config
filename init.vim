@@ -75,10 +75,13 @@ colorscheme industry
 
 " Coc configuration
 inoremap <silent><expr> <TAB>
+  \ get(b:, 'native_lsp', 0) ? "\<Tab>" :
   \ coc#pum#visible() ? coc#pum#next(1) :
   \ CheckBackspace() ? "\<Tab>" :
   \ coc#refresh()
-inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-d>"
+inoremap <expr><S-TAB>
+  \ get(b:, 'native_lsp', 0) ? "\<C-d>" :
+  \ coc#pum#visible() ? coc#pum#prev(1) : "\<C-d>"
 
 function! CheckBackspace() abort
   let col = col('.') - 1

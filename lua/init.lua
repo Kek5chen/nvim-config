@@ -103,6 +103,12 @@ require("lazy").setup({
   },
 
   -- lsp and completion
+  {
+    "mason-org/mason.nvim",
+    opts = {
+      PATH = "append",
+    },
+  },
   -- "hrsh7th/vim-vsnip",
   -- "hrsh7th/cmp-vsnip",
   -- "hrsh7th/cmp-nvim-lsp",
@@ -119,17 +125,7 @@ require("lazy").setup({
     "neoclide/coc.nvim",
     branch = "release",
   },
-  {
-    "ray-x/lsp_signature.nvim",
-    event = "InsertEnter",
-    opts = {
-      fix_pos = true,
-      timer_interval = 50,
-      zindex = 20,
-    }
-  },
-
-
+  require("plugins.blink"),
   require("plugins.sidekick"),
 
   -- debugging
