@@ -1,0 +1,90 @@
+{
+  "@pocketunlimited/global/pocketUnlimited": {
+    "documentation": "API provided by pocket Unlimited on pocket computers for equipping and managing multiple pocket upgrades simultaneously."
+  },
+  "@pocketunlimited/global/pocketUnlimited.isEnabled": {
+    "documentation": "Returns whether unlimited multi-upgrade mode is currently enabled on this pocket computer.",
+    "params": [],
+    "returns": ["boolean"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.enable": {
+    "documentation": "Enables unlimited multi-upgrade mode on this pocket computer, migrating any currently equipped upgrade into slot 1. Returns `false` if already enabled.",
+    "params": [],
+    "returns": ["boolean"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.disable": {
+    "documentation": "Disables unlimited mode, keeping the currently selected upgrade equipped normally and returning all other upgrades to your inventory (or dropping them).",
+    "params": [],
+    "returns": ["boolean"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.disableAll": {
+    "documentation": "Disables unlimited mode and returns every stored upgrade to your inventory (or drops them), leaving the pocket computer with no upgrade.",
+    "params": [],
+    "returns": ["boolean"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.count": {
+    "documentation": "Returns the number of upgrades currently equipped in this pocket computer.",
+    "params": [],
+    "returns": ["number"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.selected": {
+    "documentation": "Returns the 1-based index of the currently selected upgrade (kept when calling `disable()`), or `0` if none are equipped.",
+    "params": [],
+    "returns": ["number"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.list": {
+    "documentation": "Lists all equipped upgrades with their 1-based `index`, upgrade `id`, `selected` flag, and backing `item` ID.",
+    "params": [],
+    "returns": ["{ PocketUnlimitedUpgradeEntry }"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.equip": {
+    "documentation": "Consumes 1 pocket upgrade item from player inventory `slot` (1-9 hotbar, 10-36 main inventory), auto-enables unlimited mode if needed, and returns its new 1-based upgrade index.",
+    "params": [
+      {
+        "name": "slot",
+        "documentation": "1-based player inventory slot (1-36)"
+      }
+    ],
+    "returns": ["number"]
+  },
+  "@pocketunlimited/global/pocketUnlimited.select": {
+    "documentation": "Sets the selected upgrade by 1-based `index` (determines which upgrade is kept if `disable()` is called).",
+    "params": [
+      {
+        "name": "index",
+        "documentation": "1-based upgrade index"
+      }
+    ],
+    "returns": []
+  },
+  "@pocketunlimited/global/pocketUnlimited.remove": {
+    "documentation": "Removes the upgrade at 1-based `index` and returns its item to your inventory (or drops it).",
+    "params": [
+      {
+        "name": "index",
+        "documentation": "1-based upgrade index"
+      }
+    ],
+    "returns": []
+  },
+  "@cctweaked/globaltype/MultiPocketUpgrade.upgrades": {
+    "documentation": "Returns a table mapping each equipped upgrade key (e.g. `geoscanner_pocket`, `player_pocket`, `wireless_modem_normal`) to its own isolated peripheral handle.",
+    "params": [],
+    "returns": ["{ [string]: any }"]
+  },
+  "@cctweaked/globaltype/MultiPocketUpgrade.upgrade": {
+    "documentation": "Returns an isolated peripheral handle for a single equipped upgrade by upgrade key (e.g. `\"geoscanner_pocket\"`), full upgrade ID, or peripheral type (e.g. `\"geo_scanner\"`, `\"player_detector\"`, `\"modem\"`).",
+    "params": [
+      {
+        "name": "key",
+        "documentation": "Upgrade key, full upgrade ID, or peripheral type name"
+      }
+    ],
+    "returns": ["Peripheral?"]
+  },
+  "@cctweaked/globaltype/MultiPocketUpgrade.upgradeInfo": {
+    "documentation": "Returns metadata for every active child peripheral (`key`, `id`, and peripheral `type`).",
+    "params": [],
+    "returns": ["{ MultiPocketUpgradeInfo }"]
+  }
+}

@@ -109,6 +109,25 @@ require("lazy").setup({
       PATH = "append",
     },
   },
+  {
+    "folke/lazydev.nvim",
+    ft = "lua",
+    opts = {
+      library = {
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+      },
+      enabled = function(root_dir)
+        if vim.b.lua_dialect == "cc-tweaked" or vim.g.lua_dialect == "cc-tweaked" then
+          return false
+        end
+        return not vim.uv.fs_stat(root_dir .. "/.luarc.json")
+      end,
+    },
+  },
+  {
+    "nvim-computercraft/lua-ls-cc-tweaked",
+    lazy = true,
+  },
   -- "hrsh7th/vim-vsnip",
   -- "hrsh7th/cmp-vsnip",
   -- "hrsh7th/cmp-nvim-lsp",
@@ -147,4 +166,6 @@ require("plugins.telescope").keymaps()
 require "plugins/treesitter"
 require "plugins/gitsigns"
 require("plugins.autopairs").setup()
+require "plugins/lua"
+require "plugins/luau"
 

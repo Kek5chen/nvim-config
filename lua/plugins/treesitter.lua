@@ -5,7 +5,7 @@ treesitter.setup({
 })
 
 treesitter.install({
-  "c", "cpp", "lua", "vim", "nix", "glsl", "rust", "asm",
+  "c", "cpp", "lua", "luadoc", "luau", "vim", "nix", "glsl", "rust", "asm",
   "markdown", "markdown_inline",
 })
 

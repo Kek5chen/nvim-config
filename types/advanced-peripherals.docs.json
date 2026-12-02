@@ -1,0 +1,1710 @@
+{
+  "@advancedperipherals/globaltype/GeoScanner.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/"
+  },
+  "@advancedperipherals/globaltype/GeoScanner.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/"
+  },
+  "@advancedperipherals/globaltype/GeoScanner.getOperationCooldown": {
+    "documentation": "Returns the remaining cooldown (in ms) for a named operation (e.g. `scanBlocks`, `dig`, `useOnBlock`, `suck`, `warp`).",
+    "params": [
+      {
+        "name": "operation",
+        "documentation": "Operation name"
+      }
+    ],
+    "returns": [
+      "number (milliseconds)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/"
+  },
+  "@advancedperipherals/globaltype/GeoScanner.cost": {
+    "documentation": "Returns the fuel cost for scanning blocks at `radius` (0 up to radius 8; free on pocket computers with `disablePocketFuelConsumption = true`).",
+    "params": [
+      {
+        "name": "radius",
+        "documentation": "Scan radius (1-16)"
+      }
+    ],
+    "returns": [
+      "number?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/"
+  },
+  "@advancedperipherals/globaltype/GeoScanner.chunkAnalyze": {
+    "documentation": "Counts all ore blocks in the current chunk.",
+    "params": [],
+    "returns": [
+      "table<string, number>?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/"
+  },
+  "@advancedperipherals/globaltype/GeoScanner.scan": {
+    "documentation": "Scans all blocks in a cube of `radius` (1-16) and returns entries with `name`, `x`, `y`, `z`, `tags`.\n\n**Fuel:** `0` up to radius 8 (always `0` on Pocket Computer in this pack).",
+    "params": [
+      {
+        "name": "radius",
+        "documentation": "Scan radius (1-16)"
+      }
+    ],
+    "returns": [
+      "APGeoBlock[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/"
+  },
+  "@advancedperipherals/globaltype/GeoScanner": {
+    "documentation": "Advanced Peripherals Geo Scanner (`geo_scanner`). Scans blocks and chunk ores around a block, turtle, or pocket computer.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/geo_scanner/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/GeoScanner.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/GeoScanner.getConfiguration",
+      "getOperationCooldown": "@advancedperipherals/globaltype/GeoScanner.getOperationCooldown",
+      "cost": "@advancedperipherals/globaltype/GeoScanner.cost",
+      "chunkAnalyze": "@advancedperipherals/globaltype/GeoScanner.chunkAnalyze",
+      "scan": "@advancedperipherals/globaltype/GeoScanner.scan"
+    }
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.getOperationCooldown": {
+    "documentation": "Returns the remaining cooldown (in ms) for a named operation (e.g. `scanBlocks`, `dig`, `useOnBlock`, `suck`, `warp`).",
+    "params": [
+      {
+        "name": "operation",
+        "documentation": "Operation name"
+      }
+    ],
+    "returns": [
+      "number (milliseconds)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.getFuelLevel": {
+    "documentation": "Returns the turtle's current fuel level.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.getMaxFuelLevel": {
+    "documentation": "Returns the turtle's maximum fuel capacity.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.getFuelConsumptionRate": {
+    "documentation": "Returns the current fuel consumption rate multiplier.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.setFuelConsumptionRate": {
+    "documentation": "Sets the fuel consumption rate multiplier (higher = shorter cooldowns, more fuel).",
+    "params": [
+      {
+        "name": "rate",
+        "documentation": "Multiplier (1 to tier max)"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.scanItems": {
+    "documentation": "Scans dropped item entities within the core's interaction radius.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [],
+    "returns": [
+      "APItemDetail[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.collectItems": {
+    "documentation": "Collects dropped items within the interaction radius into the turtle.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "count",
+        "documentation": "Optional max items to collect"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.collectSpecificItem": {
+    "documentation": "Collects a specific dropped item ID within the interaction radius.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "itemName",
+        "documentation": "Registry ID (e.g. `minecraft:diamond`)"
+      },
+      {
+        "name": "count",
+        "documentation": "Optional max items"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.lookAtBlock": {
+    "documentation": "Inspects the block in front of (or on the given side of) the turtle.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "APBlockLookInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.lookAtEntity": {
+    "documentation": "Inspects the entity in front of (or on the given side of) the turtle.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "APEntityInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.digBlock": {
+    "documentation": "Digs a block using the tool in the selected slot.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.useOnBlock": {
+    "documentation": "Simulates right-clicking a block with the item in the selected slot.\n\n**Fuel:** `1` base | **Cooldown:** `5000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.placeBlock": {
+    "documentation": "Places the block from the selected slot with optional offset/facing table.\n\n**Fuel:** `1` base (scales with distance) | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "opts",
+        "documentation": "Optional placement table `{x, y, z, side, anchor, orientation}`"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.feedSoul": {
+    "documentation": "Feeds a mob soul in front of the turtle into the Weak Automata Core held in the selected inventory slot.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore.chargeTurtle": {
+    "documentation": "Converts FE from an energy-storing item in the selected slot into turtle fuel (575 FE/fuel).\n\n**Fuel:** `0` (adds fuel) | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "fuelAmount",
+        "documentation": "Optional max fuel to charge"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/"
+  },
+  "@advancedperipherals/globaltype/WeakAutomataCore": {
+    "documentation": "Weak Automata Core (`weak_automata` / `overpowered_weak_automata`).",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/weak_automata/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/WeakAutomataCore.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/WeakAutomataCore.getConfiguration",
+      "getOperationCooldown": "@advancedperipherals/globaltype/WeakAutomataCore.getOperationCooldown",
+      "getFuelLevel": "@advancedperipherals/globaltype/WeakAutomataCore.getFuelLevel",
+      "getMaxFuelLevel": "@advancedperipherals/globaltype/WeakAutomataCore.getMaxFuelLevel",
+      "getFuelConsumptionRate": "@advancedperipherals/globaltype/WeakAutomataCore.getFuelConsumptionRate",
+      "setFuelConsumptionRate": "@advancedperipherals/globaltype/WeakAutomataCore.setFuelConsumptionRate",
+      "scanItems": "@advancedperipherals/globaltype/WeakAutomataCore.scanItems",
+      "collectItems": "@advancedperipherals/globaltype/WeakAutomataCore.collectItems",
+      "collectSpecificItem": "@advancedperipherals/globaltype/WeakAutomataCore.collectSpecificItem",
+      "lookAtBlock": "@advancedperipherals/globaltype/WeakAutomataCore.lookAtBlock",
+      "lookAtEntity": "@advancedperipherals/globaltype/WeakAutomataCore.lookAtEntity",
+      "digBlock": "@advancedperipherals/globaltype/WeakAutomataCore.digBlock",
+      "useOnBlock": "@advancedperipherals/globaltype/WeakAutomataCore.useOnBlock",
+      "placeBlock": "@advancedperipherals/globaltype/WeakAutomataCore.placeBlock",
+      "feedSoul": "@advancedperipherals/globaltype/WeakAutomataCore.feedSoul",
+      "chargeTurtle": "@advancedperipherals/globaltype/WeakAutomataCore.chargeTurtle"
+    }
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.getOperationCooldown": {
+    "documentation": "Returns the remaining cooldown (in ms) for a named operation (e.g. `scanBlocks`, `dig`, `useOnBlock`, `suck`, `warp`).",
+    "params": [
+      {
+        "name": "operation",
+        "documentation": "Operation name"
+      }
+    ],
+    "returns": [
+      "number (milliseconds)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.getFuelLevel": {
+    "documentation": "Returns the turtle's current fuel level.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.getMaxFuelLevel": {
+    "documentation": "Returns the turtle's maximum fuel capacity.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.getFuelConsumptionRate": {
+    "documentation": "Returns the current fuel consumption rate multiplier.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.setFuelConsumptionRate": {
+    "documentation": "Sets the fuel consumption rate multiplier (higher = shorter cooldowns, more fuel).",
+    "params": [
+      {
+        "name": "rate",
+        "documentation": "Multiplier (1 to tier max)"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.scanItems": {
+    "documentation": "Scans dropped item entities within the core's interaction radius.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [],
+    "returns": [
+      "APItemDetail[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.collectItems": {
+    "documentation": "Collects dropped items within the interaction radius into the turtle.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "count",
+        "documentation": "Optional max items to collect"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.collectSpecificItem": {
+    "documentation": "Collects a specific dropped item ID within the interaction radius.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "itemName",
+        "documentation": "Registry ID (e.g. `minecraft:diamond`)"
+      },
+      {
+        "name": "count",
+        "documentation": "Optional max items"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.lookAtBlock": {
+    "documentation": "Inspects the block in front of (or on the given side of) the turtle.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "APBlockLookInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.lookAtEntity": {
+    "documentation": "Inspects the entity in front of (or on the given side of) the turtle.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "APEntityInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.digBlock": {
+    "documentation": "Digs a block using the tool in the selected slot.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.useOnBlock": {
+    "documentation": "Simulates right-clicking a block with the item in the selected slot.\n\n**Fuel:** `1` base | **Cooldown:** `5000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.placeBlock": {
+    "documentation": "Places the block from the selected slot with optional offset/facing table.\n\n**Fuel:** `1` base (scales with distance) | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "opts",
+        "documentation": "Optional placement table `{x, y, z, side, anchor, orientation}`"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.feedSoul": {
+    "documentation": "Feeds a mob soul in front of the turtle into the Weak Automata Core held in the selected inventory slot.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.chargeTurtle": {
+    "documentation": "Converts FE from an energy-storing item in the selected slot into turtle fuel (575 FE/fuel).\n\n**Fuel:** `0` (adds fuel) | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "fuelAmount",
+        "documentation": "Optional max fuel to charge"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.savePoint": {
+    "documentation": "Saves the turtle's current position as a named warp point.\n\n**Fuel:** `0`",
+    "params": [
+      {
+        "name": "name",
+        "documentation": "Point name"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.deletePoint": {
+    "documentation": "Deletes a saved warp point.\n\n**Fuel:** `0`",
+    "params": [
+      {
+        "name": "name",
+        "documentation": "Point name"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.points": {
+    "documentation": "Lists all saved warp point names.\n\n**Fuel:** `0`",
+    "params": [],
+    "returns": [
+      "string[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.warpToPoint": {
+    "documentation": "Teleports the turtle to a saved warp point in the same dimension.\n\n**Fuel:** scales with distance (see `estimateWarpCost`) | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "name",
+        "documentation": "Point name"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.estimateWarpCost": {
+    "documentation": "Estimates the fuel required to warp to `name`.\n\n**Fuel:** `0`",
+    "params": [
+      {
+        "name": "name",
+        "documentation": "Point name"
+      }
+    ],
+    "returns": [
+      "number?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore.distanceToPoint": {
+    "documentation": "Returns the distance in blocks to the saved point `name`.\n\n**Fuel:** `0`",
+    "params": [
+      {
+        "name": "name",
+        "documentation": "Point name"
+      }
+    ],
+    "returns": [
+      "number?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/"
+  },
+  "@advancedperipherals/globaltype/EndAutomataCore": {
+    "documentation": "End Automata Core (`end_automata` / `overpowered_end_automata`). Adds warp points & teleportation.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/end_automata/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/EndAutomataCore.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/EndAutomataCore.getConfiguration",
+      "getOperationCooldown": "@advancedperipherals/globaltype/EndAutomataCore.getOperationCooldown",
+      "getFuelLevel": "@advancedperipherals/globaltype/EndAutomataCore.getFuelLevel",
+      "getMaxFuelLevel": "@advancedperipherals/globaltype/EndAutomataCore.getMaxFuelLevel",
+      "getFuelConsumptionRate": "@advancedperipherals/globaltype/EndAutomataCore.getFuelConsumptionRate",
+      "setFuelConsumptionRate": "@advancedperipherals/globaltype/EndAutomataCore.setFuelConsumptionRate",
+      "scanItems": "@advancedperipherals/globaltype/EndAutomataCore.scanItems",
+      "collectItems": "@advancedperipherals/globaltype/EndAutomataCore.collectItems",
+      "collectSpecificItem": "@advancedperipherals/globaltype/EndAutomataCore.collectSpecificItem",
+      "lookAtBlock": "@advancedperipherals/globaltype/EndAutomataCore.lookAtBlock",
+      "lookAtEntity": "@advancedperipherals/globaltype/EndAutomataCore.lookAtEntity",
+      "digBlock": "@advancedperipherals/globaltype/EndAutomataCore.digBlock",
+      "useOnBlock": "@advancedperipherals/globaltype/EndAutomataCore.useOnBlock",
+      "placeBlock": "@advancedperipherals/globaltype/EndAutomataCore.placeBlock",
+      "feedSoul": "@advancedperipherals/globaltype/EndAutomataCore.feedSoul",
+      "chargeTurtle": "@advancedperipherals/globaltype/EndAutomataCore.chargeTurtle",
+      "savePoint": "@advancedperipherals/globaltype/EndAutomataCore.savePoint",
+      "deletePoint": "@advancedperipherals/globaltype/EndAutomataCore.deletePoint",
+      "points": "@advancedperipherals/globaltype/EndAutomataCore.points",
+      "warpToPoint": "@advancedperipherals/globaltype/EndAutomataCore.warpToPoint",
+      "estimateWarpCost": "@advancedperipherals/globaltype/EndAutomataCore.estimateWarpCost",
+      "distanceToPoint": "@advancedperipherals/globaltype/EndAutomataCore.distanceToPoint"
+    }
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getOperationCooldown": {
+    "documentation": "Returns the remaining cooldown (in ms) for a named operation (e.g. `scanBlocks`, `dig`, `useOnBlock`, `suck`, `warp`).",
+    "params": [
+      {
+        "name": "operation",
+        "documentation": "Operation name"
+      }
+    ],
+    "returns": [
+      "number (milliseconds)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getFuelLevel": {
+    "documentation": "Returns the turtle's current fuel level.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getMaxFuelLevel": {
+    "documentation": "Returns the turtle's maximum fuel capacity.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getFuelConsumptionRate": {
+    "documentation": "Returns the current fuel consumption rate multiplier.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.setFuelConsumptionRate": {
+    "documentation": "Sets the fuel consumption rate multiplier (higher = shorter cooldowns, more fuel).",
+    "params": [
+      {
+        "name": "rate",
+        "documentation": "Multiplier (1 to tier max)"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.scanItems": {
+    "documentation": "Scans dropped item entities within the core's interaction radius.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [],
+    "returns": [
+      "APItemDetail[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.collectItems": {
+    "documentation": "Collects dropped items within the interaction radius into the turtle.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "count",
+        "documentation": "Optional max items to collect"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.collectSpecificItem": {
+    "documentation": "Collects a specific dropped item ID within the interaction radius.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "itemName",
+        "documentation": "Registry ID (e.g. `minecraft:diamond`)"
+      },
+      {
+        "name": "count",
+        "documentation": "Optional max items"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.lookAtBlock": {
+    "documentation": "Inspects the block in front of (or on the given side of) the turtle.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "APBlockLookInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.lookAtEntity": {
+    "documentation": "Inspects the entity in front of (or on the given side of) the turtle.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "APEntityInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.digBlock": {
+    "documentation": "Digs a block using the tool in the selected slot.\n\n**Fuel:** `1` base | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.useOnBlock": {
+    "documentation": "Simulates right-clicking a block with the item in the selected slot.\n\n**Fuel:** `1` base | **Cooldown:** `5000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side or interaction mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.placeBlock": {
+    "documentation": "Places the block from the selected slot with optional offset/facing table.\n\n**Fuel:** `1` base (scales with distance) | **Cooldown:** `1000 ms` base",
+    "params": [
+      {
+        "name": "opts",
+        "documentation": "Optional placement table `{x, y, z, side, anchor, orientation}`"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.feedSoul": {
+    "documentation": "Feeds a mob soul in front of the turtle into the Weak Automata Core held in the selected inventory slot.\n\n**Fuel:** `0` | **Cooldown:** `0`",
+    "params": [],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.chargeTurtle": {
+    "documentation": "Converts FE from an energy-storing item in the selected slot into turtle fuel (575 FE/fuel).\n\n**Fuel:** `0` (adds fuel) | **Cooldown:** `0`",
+    "params": [
+      {
+        "name": "fuelAmount",
+        "documentation": "Optional max fuel to charge"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.useOnAnimal": {
+    "documentation": "Right-clicks an animal in front of the turtle with the item in the selected slot.\n\n**Fuel:** `10` base | **Cooldown:** `2500 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side/mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.inspectAnimal": {
+    "documentation": "Inspects the animal in front of the turtle.\n\n**Fuel:** `0`",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side/mode"
+      }
+    ],
+    "returns": [
+      "APEntityInfo?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.searchAnimals": {
+    "documentation": "Lists all animals within interaction radius.\n\n**Fuel:** `0`",
+    "params": [],
+    "returns": [
+      "APEntityInfo[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.captureAnimal": {
+    "documentation": "Captures the animal in front of the turtle inside the core.\n\n**Fuel:** `100` base | **Cooldown:** `50000 ms` base",
+    "params": [
+      {
+        "name": "mode",
+        "documentation": "Optional side/mode"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.releaseAnimal": {
+    "documentation": "Releases the captured animal in front of the turtle.\n\n**Fuel:** `0`",
+    "params": [],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore.getCapturedAnimal": {
+    "documentation": "Returns info about the captured animal, or `nil` if empty.\n\n**Fuel:** `0`",
+    "params": [],
+    "returns": [
+      "APEntityInfo?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/"
+  },
+  "@advancedperipherals/globaltype/HusbandryAutomataCore": {
+    "documentation": "Husbandry Automata Core (`husbandry_automata` / `overpowered_husbandry_automata`). Adds animal interaction & capture.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/automata/husbandry_automata/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/HusbandryAutomataCore.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/HusbandryAutomataCore.getConfiguration",
+      "getOperationCooldown": "@advancedperipherals/globaltype/HusbandryAutomataCore.getOperationCooldown",
+      "getFuelLevel": "@advancedperipherals/globaltype/HusbandryAutomataCore.getFuelLevel",
+      "getMaxFuelLevel": "@advancedperipherals/globaltype/HusbandryAutomataCore.getMaxFuelLevel",
+      "getFuelConsumptionRate": "@advancedperipherals/globaltype/HusbandryAutomataCore.getFuelConsumptionRate",
+      "setFuelConsumptionRate": "@advancedperipherals/globaltype/HusbandryAutomataCore.setFuelConsumptionRate",
+      "scanItems": "@advancedperipherals/globaltype/HusbandryAutomataCore.scanItems",
+      "collectItems": "@advancedperipherals/globaltype/HusbandryAutomataCore.collectItems",
+      "collectSpecificItem": "@advancedperipherals/globaltype/HusbandryAutomataCore.collectSpecificItem",
+      "lookAtBlock": "@advancedperipherals/globaltype/HusbandryAutomataCore.lookAtBlock",
+      "lookAtEntity": "@advancedperipherals/globaltype/HusbandryAutomataCore.lookAtEntity",
+      "digBlock": "@advancedperipherals/globaltype/HusbandryAutomataCore.digBlock",
+      "useOnBlock": "@advancedperipherals/globaltype/HusbandryAutomataCore.useOnBlock",
+      "placeBlock": "@advancedperipherals/globaltype/HusbandryAutomataCore.placeBlock",
+      "feedSoul": "@advancedperipherals/globaltype/HusbandryAutomataCore.feedSoul",
+      "chargeTurtle": "@advancedperipherals/globaltype/HusbandryAutomataCore.chargeTurtle",
+      "useOnAnimal": "@advancedperipherals/globaltype/HusbandryAutomataCore.useOnAnimal",
+      "inspectAnimal": "@advancedperipherals/globaltype/HusbandryAutomataCore.inspectAnimal",
+      "searchAnimals": "@advancedperipherals/globaltype/HusbandryAutomataCore.searchAnimals",
+      "captureAnimal": "@advancedperipherals/globaltype/HusbandryAutomataCore.captureAnimal",
+      "releaseAnimal": "@advancedperipherals/globaltype/HusbandryAutomataCore.releaseAnimal",
+      "getCapturedAnimal": "@advancedperipherals/globaltype/HusbandryAutomataCore.getCapturedAnimal"
+    }
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getOwner": {
+    "documentation": "Returns the username bound to the inserted Memory Card.",
+    "params": [],
+    "returns": [
+      "string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.addItemToPlayer": {
+    "documentation": "Moves items from the adjacent inventory on `direction` into the player's inventory.",
+    "params": [
+      {
+        "name": "direction",
+        "documentation": "Adjacent side"
+      },
+      {
+        "name": "item",
+        "documentation": "Item filter table"
+      }
+    ],
+    "returns": [
+      "number (transferred)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.removeItemFromPlayer": {
+    "documentation": "Moves items from the player's inventory into the adjacent inventory on `direction`.",
+    "params": [
+      {
+        "name": "direction",
+        "documentation": "Adjacent side"
+      },
+      {
+        "name": "item",
+        "documentation": "Item filter table"
+      }
+    ],
+    "returns": [
+      "number (transferred)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getItems": {
+    "documentation": "Lists all items in the bound player's inventory.",
+    "params": [],
+    "returns": [
+      "APItemDetail[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.list": {
+    "documentation": "Alias for `getItems()`.",
+    "params": [],
+    "returns": [
+      "APItemDetail[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getItemsChest": {
+    "documentation": "Lists all items in the adjacent container on `direction`.",
+    "params": [
+      {
+        "name": "direction",
+        "documentation": "Adjacent side"
+      }
+    ],
+    "returns": [
+      "APItemDetail[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.listChest": {
+    "documentation": "Alias for `getItemsChest()`.",
+    "params": [
+      {
+        "name": "direction",
+        "documentation": "Adjacent side"
+      }
+    ],
+    "returns": [
+      "APItemDetail[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getArmor": {
+    "documentation": "Returns the player's equipped armor.",
+    "params": [],
+    "returns": [
+      "APItemDetail[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.isPlayerEquipped": {
+    "documentation": "Returns true if the player has any armor equipped.",
+    "params": [],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.isWearing": {
+    "documentation": "Returns true if the player is wearing armor in `slot`.",
+    "params": [
+      {
+        "name": "slot",
+        "documentation": "Armor slot index"
+      }
+    ],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getEmptySpace": {
+    "documentation": "Returns number of empty inventory slots.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.isSpaceAvailable": {
+    "documentation": "Returns true if at least one slot is free.",
+    "params": [],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getFreeSlot": {
+    "documentation": "Returns the first free inventory slot index, or `-1`.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getItemInHand": {
+    "documentation": "Returns the item in the player's main hand.",
+    "params": [],
+    "returns": [
+      "APItemDetail"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager.getItemInOffHand": {
+    "documentation": "Returns the item in the player's off-hand.",
+    "params": [],
+    "returns": [
+      "APItemDetail"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/"
+  },
+  "@advancedperipherals/globaltype/InventoryManager": {
+    "documentation": "Inventory Manager (`inventory_manager`). Wirelessly transfers items between an adjacent container and the player bound to its Memory Card.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/inventory_manager/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/InventoryManager.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/InventoryManager.getConfiguration",
+      "getOwner": "@advancedperipherals/globaltype/InventoryManager.getOwner",
+      "addItemToPlayer": "@advancedperipherals/globaltype/InventoryManager.addItemToPlayer",
+      "removeItemFromPlayer": "@advancedperipherals/globaltype/InventoryManager.removeItemFromPlayer",
+      "getItems": "@advancedperipherals/globaltype/InventoryManager.getItems",
+      "list": "@advancedperipherals/globaltype/InventoryManager.list",
+      "getItemsChest": "@advancedperipherals/globaltype/InventoryManager.getItemsChest",
+      "listChest": "@advancedperipherals/globaltype/InventoryManager.listChest",
+      "getArmor": "@advancedperipherals/globaltype/InventoryManager.getArmor",
+      "isPlayerEquipped": "@advancedperipherals/globaltype/InventoryManager.isPlayerEquipped",
+      "isWearing": "@advancedperipherals/globaltype/InventoryManager.isWearing",
+      "getEmptySpace": "@advancedperipherals/globaltype/InventoryManager.getEmptySpace",
+      "isSpaceAvailable": "@advancedperipherals/globaltype/InventoryManager.isSpaceAvailable",
+      "getFreeSlot": "@advancedperipherals/globaltype/InventoryManager.getFreeSlot",
+      "getItemInHand": "@advancedperipherals/globaltype/InventoryManager.getItemInHand",
+      "getItemInOffHand": "@advancedperipherals/globaltype/InventoryManager.getItemInOffHand"
+    }
+  },
+  "@advancedperipherals/globaltype/BlockReader.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/"
+  },
+  "@advancedperipherals/globaltype/BlockReader.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/"
+  },
+  "@advancedperipherals/globaltype/BlockReader.getBlockName": {
+    "documentation": "Returns the registry ID of the block in front (or `none`).",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/"
+  },
+  "@advancedperipherals/globaltype/BlockReader.getBlockData": {
+    "documentation": "Returns the block entity NBT data table.",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/"
+  },
+  "@advancedperipherals/globaltype/BlockReader.getBlockStates": {
+    "documentation": "Returns the blockstate properties table.",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/"
+  },
+  "@advancedperipherals/globaltype/BlockReader.isTileEntity": {
+    "documentation": "Returns true if the block has a block entity.",
+    "params": [],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/"
+  },
+  "@advancedperipherals/globaltype/BlockReader": {
+    "documentation": "Block Reader (`block_reader`). Inspects the block directly in front of it.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/block_reader/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/BlockReader.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/BlockReader.getConfiguration",
+      "getBlockName": "@advancedperipherals/globaltype/BlockReader.getBlockName",
+      "getBlockData": "@advancedperipherals/globaltype/BlockReader.getBlockData",
+      "getBlockStates": "@advancedperipherals/globaltype/BlockReader.getBlockStates",
+      "isTileEntity": "@advancedperipherals/globaltype/BlockReader.isTileEntity"
+    }
+  },
+  "@advancedperipherals/globaltype/ChatBox.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.getOperationCooldown": {
+    "documentation": "Returns the remaining cooldown (in ms) for a named operation (e.g. `scanBlocks`, `dig`, `useOnBlock`, `suck`, `warp`).",
+    "params": [
+      {
+        "name": "operation",
+        "documentation": "Operation name"
+      }
+    ],
+    "returns": [
+      "number (milliseconds)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.sendMessage": {
+    "documentation": "Broadcasts a chat message.\n\n**Cooldown:** `100 ms`",
+    "params": [
+      {
+        "name": "message",
+        "documentation": "Message text"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.sendFormattedMessage": {
+    "documentation": "Broadcasts a JSON text component message.",
+    "params": [
+      {
+        "name": "json",
+        "documentation": "Minecraft JSON text"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.sendMessageToPlayer": {
+    "documentation": "Sends a private chat message to `username`.",
+    "params": [
+      {
+        "name": "message",
+        "documentation": "Message text"
+      },
+      {
+        "name": "username",
+        "documentation": "Target player"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.sendFormattedMessageToPlayer": {
+    "documentation": "Sends a JSON chat message to `username`.",
+    "params": [
+      {
+        "name": "json",
+        "documentation": "Minecraft JSON text"
+      },
+      {
+        "name": "username",
+        "documentation": "Target player"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.sendToastToPlayer": {
+    "documentation": "Displays a toast notification to `username`.",
+    "params": [
+      {
+        "name": "message",
+        "documentation": "Toast body"
+      },
+      {
+        "name": "title",
+        "documentation": "Toast title"
+      },
+      {
+        "name": "username",
+        "documentation": "Target player"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox.sendFormattedToastToPlayer": {
+    "documentation": "Displays a JSON toast notification to `username`.",
+    "params": [
+      {
+        "name": "messageJson",
+        "documentation": "Body JSON"
+      },
+      {
+        "name": "titleJson",
+        "documentation": "Title JSON"
+      },
+      {
+        "name": "username",
+        "documentation": "Target player"
+      }
+    ],
+    "returns": [
+      "boolean?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/"
+  },
+  "@advancedperipherals/globaltype/ChatBox": {
+    "documentation": "Chat Box (`chat_box`). Sends and receives chat/toast messages. Emits `chat` events.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/chat_box/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/ChatBox.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/ChatBox.getConfiguration",
+      "getOperationCooldown": "@advancedperipherals/globaltype/ChatBox.getOperationCooldown",
+      "sendMessage": "@advancedperipherals/globaltype/ChatBox.sendMessage",
+      "sendFormattedMessage": "@advancedperipherals/globaltype/ChatBox.sendFormattedMessage",
+      "sendMessageToPlayer": "@advancedperipherals/globaltype/ChatBox.sendMessageToPlayer",
+      "sendFormattedMessageToPlayer": "@advancedperipherals/globaltype/ChatBox.sendFormattedMessageToPlayer",
+      "sendToastToPlayer": "@advancedperipherals/globaltype/ChatBox.sendToastToPlayer",
+      "sendFormattedToastToPlayer": "@advancedperipherals/globaltype/ChatBox.sendFormattedToastToPlayer"
+    }
+  },
+  "@advancedperipherals/globaltype/PlayerDetector.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/player_detector/"
+  },
+  "@advancedperipherals/globaltype/PlayerDetector.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/player_detector/"
+  },
+  "@advancedperipherals/globaltype/PlayerDetector.getOnlinePlayers": {
+    "documentation": "Returns all online usernames.",
+    "params": [],
+    "returns": [
+      "string[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/player_detector/"
+  },
+  "@advancedperipherals/globaltype/PlayerDetector.getPlayersInRange": {
+    "documentation": "Returns usernames within `range` blocks.",
+    "params": [
+      {
+        "name": "range",
+        "documentation": "Radius in blocks"
+      }
+    ],
+    "returns": [
+      "string[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/player_detector/"
+  },
+  "@advancedperipherals/globaltype/PlayerDetector.getPlayerPos": {
+    "documentation": "Returns position, dimension, health, and orientation of `username`.",
+    "params": [
+      {
+        "name": "username",
+        "documentation": "Player username"
+      },
+      {
+        "name": "decimals",
+        "documentation": "Optional precision"
+      }
+    ],
+    "returns": [
+      "APPlayerPos?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/player_detector/"
+  },
+  "@advancedperipherals/globaltype/PlayerDetector": {
+    "documentation": "Player Detector (`player_detector`). Detects players and emits `playerClick`, `playerJoin`, `playerLeave`, `playerChangedDimension`.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/player_detector/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/PlayerDetector.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/PlayerDetector.getConfiguration",
+      "getOnlinePlayers": "@advancedperipherals/globaltype/PlayerDetector.getOnlinePlayers",
+      "getPlayersInRange": "@advancedperipherals/globaltype/PlayerDetector.getPlayersInRange",
+      "getPlayerPos": "@advancedperipherals/globaltype/PlayerDetector.getPlayerPos"
+    }
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.getOperationCooldown": {
+    "documentation": "Returns the remaining cooldown (in ms) for a named operation (e.g. `scanBlocks`, `dig`, `useOnBlock`, `suck`, `warp`).",
+    "params": [
+      {
+        "name": "operation",
+        "documentation": "Operation name"
+      }
+    ],
+    "returns": [
+      "number (milliseconds)"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.getBiome": {
+    "documentation": "Returns the current biome ID.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.getTime": {
+    "documentation": "Returns current world time in ticks.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.isSlimeChunk": {
+    "documentation": "Returns true if in a slime chunk.",
+    "params": [],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.getDimension": {
+    "documentation": "Returns the current dimension ID.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.scanEntities": {
+    "documentation": "Scans entities within `radius` (free up to 8, max 16).",
+    "params": [
+      {
+        "name": "radius",
+        "documentation": "Radius (1-16)"
+      }
+    ],
+    "returns": [
+      "APEntityInfo[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector.scanCost": {
+    "documentation": "Returns the fuel cost for `scanEntities(radius)`.",
+    "params": [
+      {
+        "name": "radius",
+        "documentation": "Radius (1-16)"
+      }
+    ],
+    "returns": [
+      "number?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/"
+  },
+  "@advancedperipherals/globaltype/EnvironmentDetector": {
+    "documentation": "Environment Detector (`environment_detector`). Reads biome, weather, light, moon phase, and scans entities.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/environment_detector/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/EnvironmentDetector.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/EnvironmentDetector.getConfiguration",
+      "getOperationCooldown": "@advancedperipherals/globaltype/EnvironmentDetector.getOperationCooldown",
+      "getBiome": "@advancedperipherals/globaltype/EnvironmentDetector.getBiome",
+      "getTime": "@advancedperipherals/globaltype/EnvironmentDetector.getTime",
+      "isSlimeChunk": "@advancedperipherals/globaltype/EnvironmentDetector.isSlimeChunk",
+      "getDimension": "@advancedperipherals/globaltype/EnvironmentDetector.getDimension",
+      "scanEntities": "@advancedperipherals/globaltype/EnvironmentDetector.scanEntities",
+      "scanCost": "@advancedperipherals/globaltype/EnvironmentDetector.scanCost"
+    }
+  },
+  "@advancedperipherals/globaltype/EnergyDetector.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/energy_detector/"
+  },
+  "@advancedperipherals/globaltype/EnergyDetector.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/energy_detector/"
+  },
+  "@advancedperipherals/globaltype/EnergyDetector.getTransferRate": {
+    "documentation": "Returns current FE/t flowing through the block.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/energy_detector/"
+  },
+  "@advancedperipherals/globaltype/EnergyDetector.getTransferRateLimit": {
+    "documentation": "Returns the configured max FE/t limit.",
+    "params": [],
+    "returns": [
+      "number"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/energy_detector/"
+  },
+  "@advancedperipherals/globaltype/EnergyDetector.setTransferRateLimit": {
+    "documentation": "Sets the max FE/t limit (0 blocks flow).",
+    "params": [
+      {
+        "name": "limit",
+        "documentation": "Max FE/t"
+      }
+    ],
+    "returns": [],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/energy_detector/"
+  },
+  "@advancedperipherals/globaltype/EnergyDetector": {
+    "documentation": "Energy Detector (`energy_detector`). Measures and throttles FE/t transfer.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/energy_detector/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/EnergyDetector.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/EnergyDetector.getConfiguration",
+      "getTransferRate": "@advancedperipherals/globaltype/EnergyDetector.getTransferRate",
+      "getTransferRateLimit": "@advancedperipherals/globaltype/EnergyDetector.getTransferRateLimit",
+      "setTransferRateLimit": "@advancedperipherals/globaltype/EnergyDetector.setTransferRateLimit"
+    }
+  },
+  "@advancedperipherals/globaltype/MEBridge.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.isConnected": {
+    "documentation": "Returns true if connected to an AE2 grid.",
+    "params": [],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.isOnline": {
+    "documentation": "Returns true if the AE2 grid is powered and online.",
+    "params": [],
+    "returns": [
+      "boolean"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.getItem": {
+    "documentation": "Returns stored item details matching `filter`.",
+    "params": [
+      {
+        "name": "filter",
+        "documentation": "Item filter"
+      }
+    ],
+    "returns": [
+      "APItemDetail?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.getItems": {
+    "documentation": "Lists stored items (optionally filtered).",
+    "params": [
+      {
+        "name": "filter",
+        "documentation": "Optional filter"
+      }
+    ],
+    "returns": [
+      "APItemDetail[]?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.importItem": {
+    "documentation": "Imports items from `container` into the ME network.",
+    "params": [
+      {
+        "name": "filter",
+        "documentation": "Item filter"
+      },
+      {
+        "name": "container",
+        "documentation": "Side or peripheral name"
+      }
+    ],
+    "returns": [
+      "number?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.exportItem": {
+    "documentation": "Exports items from the ME network to `container`.",
+    "params": [
+      {
+        "name": "filter",
+        "documentation": "Item filter"
+      },
+      {
+        "name": "container",
+        "documentation": "Side or peripheral name"
+      }
+    ],
+    "returns": [
+      "number?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.craftItem": {
+    "documentation": "Starts an AE2 autocrafting job.",
+    "params": [
+      {
+        "name": "filter",
+        "documentation": "Item filter"
+      },
+      {
+        "name": "cpuName",
+        "documentation": "Optional CPU name"
+      }
+    ],
+    "returns": [
+      "any?, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge.getCraftingCPUs": {
+    "documentation": "Lists all crafting CPUs on the ME network.",
+    "params": [],
+    "returns": [
+      "APCraftingCPU[]"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/"
+  },
+  "@advancedperipherals/globaltype/MEBridge": {
+    "documentation": "ME Bridge (`me_bridge`). Connects CC: Tweaked to Applied Energistics 2 storage & autocrafting.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/me_bridge/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/MEBridge.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/MEBridge.getConfiguration",
+      "isConnected": "@advancedperipherals/globaltype/MEBridge.isConnected",
+      "isOnline": "@advancedperipherals/globaltype/MEBridge.isOnline",
+      "getItem": "@advancedperipherals/globaltype/MEBridge.getItem",
+      "getItems": "@advancedperipherals/globaltype/MEBridge.getItems",
+      "importItem": "@advancedperipherals/globaltype/MEBridge.importItem",
+      "exportItem": "@advancedperipherals/globaltype/MEBridge.exportItem",
+      "craftItem": "@advancedperipherals/globaltype/MEBridge.craftItem",
+      "getCraftingCPUs": "@advancedperipherals/globaltype/MEBridge.getCraftingCPUs"
+    }
+  },
+  "@advancedperipherals/globaltype/NBTStorage.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/nbt_storage/"
+  },
+  "@advancedperipherals/globaltype/NBTStorage.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/nbt_storage/"
+  },
+  "@advancedperipherals/globaltype/NBTStorage.read": {
+    "documentation": "Reads stored NBT data as a Lua table.",
+    "params": [],
+    "returns": [
+      "table?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/nbt_storage/"
+  },
+  "@advancedperipherals/globaltype/NBTStorage.writeJson": {
+    "documentation": "Writes a JSON string into NBT storage.",
+    "params": [
+      {
+        "name": "json",
+        "documentation": "JSON string"
+      }
+    ],
+    "returns": [
+      "boolean, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/nbt_storage/"
+  },
+  "@advancedperipherals/globaltype/NBTStorage.writeTable": {
+    "documentation": "Writes a Lua table into NBT storage.",
+    "params": [
+      {
+        "name": "data",
+        "documentation": "Lua table"
+      }
+    ],
+    "returns": [
+      "boolean, string?"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/nbt_storage/"
+  },
+  "@advancedperipherals/globaltype/NBTStorage": {
+    "documentation": "NBT Storage (`nbt_storage`). Stores arbitrary JSON/Lua tables as NBT.",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/nbt_storage/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/NBTStorage.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/NBTStorage.getConfiguration",
+      "read": "@advancedperipherals/globaltype/NBTStorage.read",
+      "writeJson": "@advancedperipherals/globaltype/NBTStorage.writeJson",
+      "writeTable": "@advancedperipherals/globaltype/NBTStorage.writeTable"
+    }
+  },
+  "@advancedperipherals/globaltype/Compass.getName": {
+    "documentation": "Returns the peripheral's name on the network or attached side.",
+    "params": [],
+    "returns": [
+      "string"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/compass/"
+  },
+  "@advancedperipherals/globaltype/Compass.getConfiguration": {
+    "documentation": "Returns the active server config for this peripheral (cooldowns, radii, fuel rates, etc.).",
+    "params": [],
+    "returns": [
+      "table"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/compass/"
+  },
+  "@advancedperipherals/globaltype/Compass.getFacing": {
+    "documentation": "Returns the cardinal direction the turtle is facing.",
+    "params": [],
+    "returns": [
+      "'north'|'south'|'east'|'west'"
+    ],
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/compass/"
+  },
+  "@advancedperipherals/globaltype/Compass": {
+    "documentation": "Compass Turtle upgrade (`compass`).",
+    "learn_more_link": "https://docs.advanced-peripherals.de/peripherals/compass/",
+    "keys": {
+      "getName": "@advancedperipherals/globaltype/Compass.getName",
+      "getConfiguration": "@advancedperipherals/globaltype/Compass.getConfiguration",
+      "getFacing": "@advancedperipherals/globaltype/Compass.getFacing"
+    }
+  }
+}
