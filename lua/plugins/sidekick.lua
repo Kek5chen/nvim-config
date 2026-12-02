@@ -31,14 +31,29 @@ return {
   cmd = "Sidekick",
   opts = function()
     local tools = {}
-    if vim.fn.has("win32") == 1 then
-      for _, name in ipairs({ "claude", "codex", "gemini" }) do
+    local is_win = vim.fn.has("win32") == 1
+    if is_win then
+      for _, name in ipairs({ "claude", "codex" }) do
         if vim.endswith(vim.fn.exepath(name):lower(), ".cmd") then
           -- npm launchers need cmd.exe even when Neovim uses PowerShell.
           tools[name] = { cmd = { "cmd.exe", "/d", "/c", name .. ".cmd" } }
         end
       end
     end
+
+    local agy = "agy"
+    if vim.fn.executable(agy) ~= 1 and is_win and vim.env.LOCALAPPDATA then
+      local fallback = vim.fs.joinpath(vim.env.LOCALAPPDATA, "agy", "bin", "agy.exe")
+      if vim.fn.executable(fallback) == 1 then
+        agy = fallback
+      end
+    end
+    tools.gemini = {
+      cmd = { agy },
+      is_proc = "\\<agy\\>",
+      url = "https://antigravity.google/docs/cli/reference",
+    }
+
     return { nes = { enabled = false }, cli = { tools = tools } }
   end,
   keys = {
