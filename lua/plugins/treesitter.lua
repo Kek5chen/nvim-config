@@ -6,7 +6,7 @@ treesitter.setup({
 
 treesitter.install({
   "c", "cpp", "lua", "luadoc", "luau", "vim", "nix", "glsl", "rust", "asm",
-  "java", "javadoc", "markdown", "markdown_inline",
+  "java", "javadoc", "markdown", "markdown_inline", "typst", "yaml",
 })
 
 vim.api.nvim_create_autocmd("FileType", {

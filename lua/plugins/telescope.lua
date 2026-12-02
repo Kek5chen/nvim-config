@@ -1,7 +1,7 @@
 local M = {}
 
 local function project_root()
-  return vim.fs.root(0, ".git") or vim.fs.root(0, "Cargo.toml") or vim.fn.getcwd()
+  return vim.fs.root(0, ".git") or vim.fs.root(0, "Cargo.toml") or vim.fs.root(0, "pandoc.yaml") or vim.fn.getcwd()
 end
 
 function M.setup()

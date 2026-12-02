@@ -96,6 +96,46 @@ require("lazy").setup({
     init = function() require("plugins.rustacean") end,
   },
   "stevearc/overseer.nvim",
+  {
+    "chomosuke/typst-preview.nvim",
+    ft = "typst",
+    cmd = {
+      "TypstPreview",
+      "TypstPreviewToggle",
+      "TypstPreviewStop",
+      "TypstPreviewUpdate",
+      "TypstPreviewFollowCursor",
+      "TypstPreviewFollowCursorToggle",
+      "TypstPreviewSyncCursor",
+    },
+    version = "1.*",
+    opts = function()
+      local tinymist = vim.fn.exepath("tinymist")
+      if vim.fn.has("win32") == 1 then
+        local mason_exe = vim.fn.glob(
+          vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "packages", "tinymist", "tinymist*.exe"),
+          true,
+          true
+        )[1]
+        if mason_exe and mason_exe ~= "" then
+          tinymist = mason_exe
+        end
+      end
+      return {
+        invert_colors = '{"rest": "auto", "image": "never"}',
+        dependencies_bin = {
+          ["tinymist"] = tinymist ~= "" and tinymist or "tinymist",
+        },
+      }
+    end,
+  },
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    ft = "markdown",
+    cmd = "RenderMarkdown",
+    opts = {},
+  },
   -- "mrcjkb/haskell-tools.nvim",
   {
     "lucidph3nx/nvim-sops",
@@ -173,4 +213,5 @@ require("plugins.autopairs").setup()
 require "plugins/lua"
 require "plugins/luau"
 require "plugins/java"
+require "plugins/typst"
 
