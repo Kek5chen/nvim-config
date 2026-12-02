@@ -9,6 +9,15 @@ dap.listeners.before.event_exited.ui = function() ui.close() end
 vim.keymap.set("n", "<F5>", function()
   if not dap.session() and vim.bo.filetype == "rust" and vim.fn.exists(":RustLsp") == 2 then
     vim.cmd.RustLsp("debuggables")
+  elseif not dap.session() and vim.bo.filetype == "java" and #(dap.configurations.java or {}) == 0 then
+    local ok, jdtls_dap = pcall(require, "jdtls.dap")
+    if ok then
+      jdtls_dap.setup_dap_main_class_configs({
+        on_ready = function() dap.continue() end,
+      })
+      return
+    end
+    dap.continue()
   else
     dap.continue()
   end

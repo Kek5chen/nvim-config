@@ -128,6 +128,10 @@ require("lazy").setup({
     "nvim-computercraft/lua-ls-cc-tweaked",
     lazy = true,
   },
+  {
+    "mfussenegger/nvim-jdtls",
+    ft = "java",
+  },
   -- "hrsh7th/vim-vsnip",
   -- "hrsh7th/cmp-vsnip",
   -- "hrsh7th/cmp-nvim-lsp",
@@ -168,4 +172,5 @@ require "plugins/gitsigns"
 require("plugins.autopairs").setup()
 require "plugins/lua"
 require "plugins/luau"
+require "plugins/java"
 
