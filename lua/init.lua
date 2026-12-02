@@ -214,4 +214,5 @@ require "plugins/lua"
 require "plugins/luau"
 require "plugins/java"
 require "plugins/typst"
+require "plugins/nix"
 

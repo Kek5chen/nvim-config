@@ -1,12 +1,4 @@
 {
-  "languageserver": {
-    "nix": {
-      "command": "nil",
-      "filetypes": ["nix"],
-      "rootPatterns":  ["flake.nix"]
-    }
-  },
-
   "inlayHint.enable": false,
   "inlayHint.enableParameter": true,
 

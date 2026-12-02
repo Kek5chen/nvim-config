@@ -186,3 +186,71 @@ overseer.register_template({
     }
   end,
 })
+
+local function nix_context()
+  return require("plugins.nix").context()
+end
+
+overseer.register_template({
+  name = "nix",
+  condition = { filetype = { "nix" } },
+  generator = function()
+    local ctx = nix_context()
+    local templates = {}
+
+    if ctx.flake_root and ctx.host then
+      local flake_root = ctx.flake_root
+      local host = ctx.host
+      templates[#templates + 1] = {
+        name = "Nix: Eval Host",
+        tags = { overseer.TAG.BUILD },
+        builder = function()
+          return {
+            name = "Nix: Eval Host (" .. host .. ")",
+            cmd = {
+              "nix",
+              "eval",
+              ".#nixosConfigurations." .. host .. ".config.system.build.toplevel.drvPath",
+            },
+            cwd = flake_root,
+            components = { { "on_output_quickfix", open_on_exit = "failure" }, "default" },
+          }
+        end,
+      }
+    end
+
+    if ctx.flake_root then
+      local flake_root = ctx.flake_root
+      templates[#templates + 1] = {
+        name = "Nix: Flake Check",
+        tags = { overseer.TAG.TEST },
+        builder = function()
+          return {
+            name = "Nix: Flake Check (--no-build)",
+            cmd = { "nix", "flake", "check", "--no-build" },
+            cwd = flake_root,
+            components = { { "on_output_quickfix", open_on_exit = "failure" }, "default" },
+          }
+        end,
+      }
+    end
+
+    if vim.fn.executable("home-manager") == 1 then
+      local cwd = ctx.hm_root or ctx.cwd
+      templates[#templates + 1] = {
+        name = "Home Manager: Dry-Run Build",
+        tags = { overseer.TAG.BUILD },
+        builder = function()
+          return {
+            name = "Home Manager: Dry-Run Build",
+            cmd = { "home-manager", "build", "--dry-run", "--no-out-link" },
+            cwd = cwd,
+            components = { { "on_output_quickfix", open_on_exit = "failure" }, "default" },
+          }
+        end,
+      }
+    end
+
+    return templates
+  end,
+})
